@@ -2,6 +2,8 @@ FROM ros:jazzy-ros-base
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ros-jazzy-webots-ros2-tesla \
+    ros-jazzy-slam-toolbox \
+    ros-jazzy-foxglove-bridge \
     python3-pil \
     python3-colcon-common-extensions \
     && rm -rf /var/lib/apt/lists/*

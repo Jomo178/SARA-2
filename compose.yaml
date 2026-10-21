@@ -2,6 +2,7 @@ services:
   sara:
     build: .
     image: sara:ros
+    cpus: 2.0
 
     volumes:
       - .:/sara_ws
@@ -11,3 +12,6 @@ services:
 
     stdin_open: true
     tty: true
+
+    ports:
+      - "127.0.0.1:8765:8765"

@@ -5,6 +5,7 @@
     ],
     "python.analysis.useLibraryCodeForTypes": true,
     "search.exclude": {
-        "**/.ros-editor": true
+        "**/.ros-editor": true,
+        "**/log": true
     }
 }

@@ -29,7 +29,9 @@ setup(
         'console_scripts': [
             'manual_control = sara_control.manual_control:main',
             'obstacle_avoider = sara_control.obstacle_avoider:main',
-            'odometry = sara_control.odometry:main'
+            'odometry = sara_control.odometry:main',
+            'tf2_node = sara_control.tf2:main',
+            'follow_gap = sara_control.follow_gap:main'
         ],
     },
 )

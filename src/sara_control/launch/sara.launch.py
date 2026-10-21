@@ -23,14 +23,30 @@ def generate_launch_description():
     tesla_driver = WebotsController(
         robot_name='vehicle',
         parameters=[
-            {'robot_description': robot_description_path}
+            {
+                'robot_description': robot_description_path,
+                'use_sim_time': True
+            }
         ],
         respawn=True
     )
     odometry_node = Node(
         package='sara_control',
         executable='odometry',
-        #use webots time
+        parameters=[{'use_sim_time': True}]
+    )
+
+    tf2_node = Node(
+        package='sara_control',
+        executable='tf2_node',
+        name='tf2',
+        parameters=[{'use_sim_time': True}]
+    )
+
+    follow_gap = Node(
+        package='sara_control',
+        executable='follow_gap',
+        name='follow_gap',
         parameters=[{'use_sim_time': True}]
     )
 
@@ -43,7 +59,9 @@ def generate_launch_description():
         webots,
         webots._supervisor,
         tesla_driver,
-        odometry_node,        
+        odometry_node,
+        tf2_node,        
+        # follow_gap,
 
         launch.actions.RegisterEventHandler(
             event_handler=launch.event_handlers.OnProcessExit(
