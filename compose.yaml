@@ -7,11 +7,16 @@ services:
     volumes:
       - .:/sara_ws
 
-    environment:
-      WEBOTS_SHARED_FOLDER: "${PWD}/webots_shared:/sara_ws/webots_shared"
-
     stdin_open: true
     tty: true
 
     ports:
       - "127.0.0.1:8765:8765"
+
+    networks:
+      - gym
+
+networks:
+  gym:
+    external: true
+    name: f1tenth_gym_ros_x11
